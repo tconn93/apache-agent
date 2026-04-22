@@ -1,0 +1,58 @@
+apache_paths:
+  sites_available: /etc/apache2/sites-available
+  sites_enabled: /etc/apache2/sites-enabled
+  apachectl: apachectl
+  a2enmod: a2enmod
+  a2ensite: a2ensite
+  a2dissite: a2dissite
+  managed_prefix: apache-agent-
+
+required_modules:
+  - rewrite
+  - proxy
+  - proxy_http
+  - ssl
+  - headers
+
+sites:
+  - name: marketing
+    enabled: true
+    server_names:
+      - www.example.com
+      - example.com
+    listen_http: true
+    listen_https: true
+    redirect_http_to_https: true
+    document_root: /var/www/marketing
+    tls:
+      cert_file: /etc/letsencrypt/live/www.example.com/fullchain.pem
+      key_file: /etc/letsencrypt/live/www.example.com/privkey.pem
+    extra_directives:
+      - Header always set X-Content-Type-Options "nosniff"
+
+  - name: app
+    enabled: true
+    server_names:
+      - app.example.com
+    listen_http: true
+    listen_https: true
+    redirect_http_to_https: true
+    tls:
+      cert_file: /etc/letsencrypt/live/app.example.com/fullchain.pem
+      key_file: /etc/letsencrypt/live/app.example.com/privkey.pem
+    routes:
+      - path: /
+        backend: http://127.0.0.1:3000
+        preserve_host: true
+      - path: /api/
+        backend: http://127.0.0.1:4000/
+        preserve_host: true
+
+  - name: admin
+    enabled: false
+    server_names:
+      - admin.example.com
+    listen_http: true
+    routes:
+      - path: /
+        backend: http://127.0.0.1:8080

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=80.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apache-agent"
+version = "0.1.0"
+description = "Desired-state Apache vhost and reverse proxy agent"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "tconn93" }
+]
+dependencies = [
+  "PyYAML>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.5",
+]
+
+[project.scripts]
+apache-agent = "apache_agent.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["apache_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

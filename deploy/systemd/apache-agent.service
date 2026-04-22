@@ -1,0 +1,18 @@
+[Unit]
+Description=Apache Desired-State Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/tcon/apache-agent
+ExecStart=/usr/local/bin/apache-agent --config /etc/apache-agent/desired-state.yaml --interval-seconds 30 --prune-unmanaged
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=apache-agent
+
+[Install]
+WantedBy=multi-user.target
